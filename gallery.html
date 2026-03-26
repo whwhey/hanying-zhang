@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="张涵颖的相册 - 记录美好瞬间">
+    <meta name="author" content="张涵颖">
+    <title>相册 - 张涵颖</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/" class="logo">张涵颖</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">首页</a></li>
+                <li><a href="about.html" class="nav-link">关于我</a></li>
+                <li><a href="gallery.html" class="nav-link active">相册</a></li>
+                <li><a href="blog.html" class="nav-link">博客</a></li>
+                <li><a href="contact.html" class="nav-link">联系</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="section page-header">
+        <div class="container">
+            <h1>相册展示</h1>
+            <p class="page-subtitle">记录每一个美好瞬间</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <!-- Filters -->
+            <div class="gallery-filters fade-in-up stagger-1">
+                <button class="filter-btn active" data-category="all">全部</button>
+                <button class="filter-btn" data-category="birthday">成人礼</button>
+                <button class="filter-btn" data-category="travel">苏州园林</button>
+                <button class="filter-btn" data-category="childhood">15-16岁</button>
+                <button class="filter-btn" data-category="daily">日常</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Photos will be loaded dynamically -->
+            </div>
+
+            <!-- Stats -->
+            <div class="gallery-stats fade-in-up stagger-2">
+                <div class="stat-item">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">张照片</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15-18</div>
+                    <div class="stat-label">年龄段</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section bg-secondary">
+        <div class="container text-center">
+            <h2>想看到更多？</h2>
+            <p>欢迎关注我的小红书，获取最新动态</p>
+            <a href="https://xhslink.com/m/5KEQ7SWsLT3" target="_blank" rel="noopener noreferrer" class="btn btn-primary">关注小红书</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>导航</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">首页</a></li>
+                        <li><a href="about.html">关于我</a></li>
+                        <li><a href="gallery.html">相册</a></li>
+                        <li><a href="blog.html">博客</a></li>
+                        <li><a href="contact.html">联系</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>社交媒体</h4>
+                    <a href="https://xhslink.com/m/5KEQ7SWsLT3" target="_blank" rel="noopener noreferrer" class="social-link xiaohongshu">小红书</a>
+                </div>
+                <div class="footer-section">
+                    <h4>关于</h4>
+                    <p>张涵颖的相册，记录每一个美好瞬间。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 张涵颖. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6 6-6 6 1.41-1.41z"/></svg>
+    </button>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-menu-list">
+            <li><a href="/" class="mobile-menu-link">首页</a></li>
+            <li><a href="about.html" class="mobile-menu-link">关于我</a></li>
+            <li><a href="gallery.html" class="mobile-menu-link">相册</a></li>
+            <li><a href="blog.html" class="mobile-menu-link">博客</a></li>
+            <li><a href="contact.html" class="mobile-menu-link">联系</a></li>
+        </ul>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox">
+        <button class="lightbox-close" aria-label="Close">×</button>
+        <img src="" alt="Gallery image">
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Load photos dynamically
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGalleryPhotos();
+        });
+
+        async function loadGalleryPhotos() {
+            try {
+                const response = await fetch('/data/photos.json');
+                const data = await response.json();
+                const photos = data.photos || [];
+                const galleryGrid = document.getElementById('galleryGrid');
+
+                galleryGrid.innerHTML = photos.map((photo, index) => `
+                    <div class="gallery-item fade-in-up stagger-${(index % 6) + 1}" data-category="${photo.category}">
+                        <img src="assets/images/gallery/${photo.filename}" alt="${photo.title}" onerror="this.src='https://via.placeholder.com/300x400?text=${encodeURIComponent(photo.title)}'">
+                        <div class="gallery-overlay">
+                            <h4>${photo.title}</h4>
+                            <p>${photo.description}</p>
+                            <span class="photo-date">${photo.date}</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Trigger animations
+                setTimeout(() => {
+                    document.querySelectorAll('.gallery-item').forEach(el => {
+                        el.classList.add('animate-in');
+                    });
+                }, 100);
+            } catch (error) {
+                console.error('Error loading photos:', error);
+                galleryGrid.innerHTML = '<p class="text-center text-muted">加载照片时出错...</p>';
+            }
+        }
+    </script>
+</body>
+</html>
